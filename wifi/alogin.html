@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="-1">
+<title>Connecté | Wi-Fi SWK Residence</title>
+<style>
+:root{--red:#EF2B2D;--green:#009E49;--green-deep:#041F12;--gold:#FCD116;--muted:#68706A;--line:#E7E3D8;--cream:#FAF7F0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#1B1B1B;background:var(--green-deep) url(img/bg.jpg) center/cover no-repeat fixed;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:28px 16px}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(160deg,rgba(4,31,18,.93),rgba(4,31,18,.78));z-index:-1}
+.star{display:inline-block;width:1em;height:1em;background:var(--gold);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.card{width:100%;max-width:430px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,.4);text-align:center}
+.flag{height:7px;background:linear-gradient(90deg,var(--red) 0 50%,var(--green) 50% 100%)}
+.body{padding:38px 28px 30px}
+.check{width:84px;height:84px;margin:0 auto 20px;border-radius:50%;background:rgba(0,158,73,.12);display:flex;align-items:center;justify-content:center}
+.check span{width:60px;height:60px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center}
+.check svg{width:32px;height:32px;color:#fff}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:28px;margin-bottom:8px}
+p{color:var(--muted);font-size:15px;line-height:1.55}
+.body>p:not(.small){margin-bottom:22px}
+.info{margin:0 0 22px;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;display:grid;gap:8px;text-align:left}
+.info div{display:flex;justify-content:space-between;gap:10px}
+.info b{font-weight:600}
+.btn{display:block;width:100%;padding:15px;border-radius:12px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;font-size:16px;margin-bottom:10px}
+.btn.alt{background:#fff;color:var(--green-deep);border:2px solid var(--line)}
+.small{font-size:13px;margin-top:6px}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;padding:15px;background:var(--green-deep);color:#fff;font-family:Georgia,serif;letter-spacing:3px;font-weight:700}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="flag"></div>
+  <div class="body">
+    <div class="check"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span></div>
+    <h1>Vous êtes connecté&nbsp;!</h1>
+    <p>Bienvenue à SWK Residence. Profitez de votre connexion Wi-Fi et de votre séjour.</p>
+    <div class="info" id="info">
+      <div><span>Ticket</span><b>$(username)</b></div>
+      <div><span>Adresse IP</span><b>$(ip)</b></div>
+      <div><span>Temps restant</span><b>$(session-time-left)</b></div>
+    </div>
+    <a class="btn" href="$(link-redirect)" id="go">Continuer la navigation</a>
+    <a class="btn alt" href="https://swkresidence.letsgo-app.com/">Découvrir SWK Residence</a>
+    <a class="btn alt" href="$(link-status)">Voir ma session</a>
+    <p class="small" id="auto">Redirection automatique dans <b id="sec">5</b> s…</p>
+  </div>
+  <div class="brand"><span class="star"></span> SWK RESIDENCE <span class="star"></span></div>
+  <div class="flag"></div>
+</main>
+<script>
+(function () {
+  var TAG = '$' + '(';
+  var go = document.getElementById('go');
+  var info = document.getElementById('info');
+  /* Drop rows the router left empty (or unreplaced in local preview) */
+  info.querySelectorAll('div').forEach(function (row) {
+    var t = row.querySelector('b').textContent.trim();
+    if (!t || t.indexOf(TAG) !== -1) row.parentNode.removeChild(row);
+  });
+  if (!info.children.length) info.parentNode.removeChild(info);
+
+  var target = go.getAttribute('href');
+  if (!target || target.indexOf(TAG) !== -1) {      /* local preview */
+    document.getElementById('auto').textContent = 'Aperçu local : sur le routeur, la redirection se fait automatiquement.';
+    return;
+  }
+  var s = 5, el = document.getElementById('sec');
+  var t = setInterval(function () {
+    s--; el.textContent = s;
+    if (s <= 0) { clearInterval(t); location.href = target; }
+  }, 1000);
+})();
+</script>
+</body>
+</html>
