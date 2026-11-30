@@ -1,0 +1,31 @@
+SWK RESIDENCE - Page de connexion Wi-Fi (MikroTik Hotspot)
+==========================================================
+
+Fichiers
+--------
+login.html    Page de connexion (code ticket)
+alogin.html   Page affichée après connexion réussie
+md5.js        Requis si l'authentification CHAP est activée
+img/bg.jpg    Image de fond (60 Ko)
+(index.html sert uniquement à l'aperçu sur le site web : ne pas le copier sur le routeur.)
+
+Installation (Winbox)
+---------------------
+1. Sauvegardez le dossier "hotspot" actuel du routeur (Files > hotspot > clic droit > Download).
+2. Glissez login.html, alogin.html et md5.js dans Files > hotspot (remplacer).
+3. Créez le dossier hotspot/img et copiez-y bg.jpg.
+4. Ne supprimez pas les autres fichiers (status.html, logout.html, error.html, redirect.html, etc.).
+5. Autorisez le site web avant connexion (Walled Garden), dans le Terminal :
+     /ip hotspot walled-garden add dst-host=swkresidence.letsgo-app.com comment="Site SWK"
+     /ip hotspot walled-garden add dst-host=fonts.googleapis.com
+     /ip hotspot walled-garden add dst-host=fonts.gstatic.com
+   Ainsi le bouton "Découvrir la résidence" fonctionne même sans ticket.
+6. Testez avec un téléphone : se connecter au Wi-Fi > la page s'ouvre > entrer un code ticket.
+
+Notes
+-----
+- Le code ticket est envoyé comme nom d'utilisateur ET mot de passe (mode voucher habituel,
+  ex. Mikhmon / User Manager). Si vos tickets ont un mot de passe vide ou différent,
+  modifiez la ligne "document.login.password.value = v;" dans login.html.
+- Fonctionne en CHAP et en PAP (HTTP). Aucune ressource Internet n'est nécessaire avant la connexion.
+- Le numéro d'assistance (65 92 58 44) se trouve en bas de login.html.
